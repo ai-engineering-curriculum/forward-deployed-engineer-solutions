@@ -136,9 +136,22 @@ ZDR / residency / BYOK clauses.
 > such Sub-Processor has ZDR enabled for Controller's tenancy
 > within [X] business days of the Effective Date.
 >
-> Audit Records required by this DPA are an exception to this
-> clause; retention of Audit Records is governed by **Annex C —
-> Logging and Audit**.
+> The following are limited, enumerated exceptions to this clause:
+>
+> (i) **Controller-Indexed Retrieval Store.** Processor may
+> maintain a persistent retrieval index derived from Controller-
+> Submitted Content solely for the purpose of serving retrieval
+> results into Controller's deployment (as scoped in **Annex A —
+> Service Scope**), provided that the index and any associated
+> vector embeddings are (a) tenant-isolated to Controller, (b)
+> encrypted with Controller-managed keys per the Bring-Your-Own-
+> Key clause (§2.4), (c) never used for training, fine-tuning, or
+> evaluation of models serving any other tenant, and (d) purged
+> within the Annex A time-to-destroy window upon Controller key
+> revocation, deletion request, or contract termination.
+>
+> (ii) **Audit Records** required by this DPA; retention of Audit
+> Records is governed by **Annex C — Logging and Audit**.
 
 #### 2.3.2 Rationale
 
@@ -156,6 +169,15 @@ ZDR / residency / BYOK clauses.
 - **Why the abuse-detection carve-out**: Providers typically keep a
   short abuse-detection buffer; denying this creates a false
   promise. Minimize and bound it in the contract instead.
+- **Why the Controller-Indexed Retrieval Store is excepted**:
+  §2.2's data-flow diagram includes a persistent customer-indexed
+  content store, and §2.4 requires BYOK protection for persistent
+  embeddings and retrieval indices. Without this carve-out, the
+  ZDR clause would prohibit the very artifact the architecture
+  depends on. The exception is tightly scoped (tenant-isolated,
+  BYOK-encrypted, not used for training, purged on revocation) so
+  that the retrieval index cannot be the hole ZDR was meant to
+  close.
 - **Why audit records are excepted**: Audit records are the
   controller's evidence against breach/dispute; retaining them is
   the controller's right under the DPA, not a violation of ZDR.

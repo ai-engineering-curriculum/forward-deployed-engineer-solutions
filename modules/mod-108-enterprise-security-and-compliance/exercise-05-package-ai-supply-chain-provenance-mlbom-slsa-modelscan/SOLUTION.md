@@ -110,12 +110,13 @@ supply-chain-package/
 │   ├── mlbom.sig                    # Sigstore signature
 │   └── diff-from-last-release.md
 ├── slsa/
-│   ├── provenance.intoto.jsonl      # in-toto attestation (SLSA)
+│   ├── provenance-predicate.json    # SLSA v1 predicate (input to cosign attest)
+│   ├── provenance.intoto.jsonl      # signed in-toto Statement emitted by cosign
 │   ├── provenance.sig
 │   └── verifier-config.md
 ├── modelscan/
-│   ├── report.json                  # modelscan report
-│   ├── summary.md
+│   ├── report.json                  # modelscan report (--reporting-format json)
+│   ├── summary.txt                  # modelscan console render
 │   └── accepted-exceptions.yaml     # dated, owner-signed exceptions
 ├── signatures/
 │   ├── cosign-public-key.pem        # or OIDC issuer policy
@@ -256,7 +257,14 @@ The attestation is signed (keyless via Sigstore / Fulcio preferred;
 cosign with a KMS-held key acceptable) and uploaded to the
 transparency log.
 
-**Worked excerpt** (abbreviated):
+The build persists the `predicate` sub-object alone to
+`slsa/provenance-predicate.json`; `cosign attest --predicate ...
+--type slsaprovenance` wraps that predicate in the in-toto
+Statement at sign time (using the image digest as the subject) and
+emits the complete, signed Statement shown below.
+
+**Worked excerpt** (abbreviated — this is cosign's output, not the
+file passed to `--predicate`):
 
 ```json
 {
@@ -343,9 +351,17 @@ patterns in common model formats. Scope:
 
 ```bash
 pip install modelscan
-modelscan --path ./models/ --format json > modelscan/report.json
-modelscan --path ./models/ --format text > modelscan/summary.md
+modelscan --path ./models/ --reporting-format json \
+  --output-file modelscan/report.json
+modelscan --path ./models/ --reporting-format console \
+  > modelscan/summary.txt
 ```
+
+Upstream modelscan exposes `--reporting-format` with choices
+`console`, `json`, and `custom` (see the project's `modelscan/cli.py`);
+there is no `--format` flag and no `text` option. JSON is the
+machine-readable artifact that the gate rule below consumes; the
+console render is attached for human review.
 
 **Gate rule**:
 
@@ -400,9 +416,11 @@ cosign attest --yes \
   --type cyclonedx \
   ghcr.io/<org>/agent-runtime@sha256:...
 
-# SLSA provenance
+# SLSA provenance — sign the v1 predicate only. cosign wraps it in
+# the in-toto Statement at sign time using the image subject; passing
+# a complete Statement here would nest predicateType inside predicate.
 cosign attest --yes \
-  --predicate slsa/provenance.intoto.jsonl \
+  --predicate slsa/provenance-predicate.json \
   --type slsaprovenance \
   ghcr.io/<org>/agent-runtime@sha256:...
 ```
