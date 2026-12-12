@@ -398,7 +398,7 @@ Blending is where this exercise's design pays off. The naïve approach
   signal and the judge agree, confidence in the judge score is high.
   If they disagree, the row is flagged for FDE review.
 - **Explicit feedback is a correction overlay.** Rows with a thumbs-down
-  + user correction are treated as *known-bad* independent of the
+  plus user correction are treated as *known-bad* independent of the
   judge score.
 
 ```python
