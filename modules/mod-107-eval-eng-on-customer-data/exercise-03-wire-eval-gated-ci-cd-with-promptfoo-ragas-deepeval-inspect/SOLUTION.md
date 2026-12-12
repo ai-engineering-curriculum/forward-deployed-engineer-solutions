@@ -195,6 +195,10 @@ def cases():
                 "question": item["question"],
                 "persona": item["caller_persona"],
             },
+            # `use_case` is required: `gate.collect()` reads it into
+            # `row["use_case"]` and `gate.decide()` keys `THRESHOLDS`
+            # by it — a missing value would collapse per-use-case
+            # gates to a `KeyError`.
             "metadata": {
                 "use_case": item["use_case"],
                 "stratum": item["stratum"],

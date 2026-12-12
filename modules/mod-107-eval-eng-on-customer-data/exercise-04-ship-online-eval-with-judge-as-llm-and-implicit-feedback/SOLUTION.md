@@ -582,7 +582,14 @@ WITH scored AS (
     SELECT use_case, stratum, composite:pass::bool AS pass
     FROM online_eval_events
     WHERE ts > NOW() - INTERVAL '7 days'
-      AND composite:confidence::text != 'low'
+      -- Low-confidence rows are excluded from the gate panel, with one
+      -- carve-out: confirmed user-authored failures (inline correction
+      -- or "report wrong") always count — losing them would silently
+      -- deflate the denominator and hide known-bad answers even if
+      -- `blend()` ever regresses to tagging them low-confidence.
+      AND (composite:confidence::text != 'low'
+           OR explicit:inline_correction IS NOT NULL
+           OR explicit:report_wrong IS NOT NULL)
 )
 SELECT use_case,
        stratum,
