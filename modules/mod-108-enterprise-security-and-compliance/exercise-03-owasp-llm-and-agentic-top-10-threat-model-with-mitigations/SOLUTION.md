@@ -75,8 +75,8 @@ The matrix columns throughout:
   implements the control.
 - **`atlas`** — MITRE ATLAS technique IDs (e.g., `AML.T0051`).
 - **`owasp_ml`** — OWASP ML Top 10 category.
-- **`nist`** — NIST AI RMF function (Govern / Map / Measure / Manage)
-  + the NIST AI 600-1 risk when applicable.
+- **`nist`** — NIST AI RMF function (Govern / Map / Measure / Manage),
+  and the NIST AI 600-1 risk when applicable.
 - **`per_use_case`** — Applies / Partial / Not applicable for
   U-01 / U-02 / U-03.
 - **`status`** — Mitigated / Partial / Open.

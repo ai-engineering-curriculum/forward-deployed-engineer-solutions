@@ -184,19 +184,19 @@ ZDR / residency / BYOK clauses.
 > KMS"). Processor shall:
 >
 > (a) Support Controller-managed encryption keys via envelope
->     encryption using AWS KMS / Google Cloud KMS / Azure Key Vault
->     (or FIPS-validated equivalent) as elected in **Annex D — BYOK
->     Configuration**;
+> encryption using AWS KMS / Google Cloud KMS / Azure Key Vault
+> (or FIPS-validated equivalent) as elected in **Annex D — BYOK
+> Configuration**;
 > (b) Permit Controller to rotate and, upon written notice, revoke
->     the key material at any time. Upon revocation, Processor's
->     ability to decrypt the affected data shall cease within the
->     time commitments defined in Annex D;
+> the key material at any time. Upon revocation, Processor's
+> ability to decrypt the affected data shall cease within the
+> time commitments defined in Annex D;
 > (c) Support key caching at Processor only to the extent required
->     for performance, with TTLs no greater than the value defined
->     in Annex D and purgeable on revocation;
+> for performance, with TTLs no greater than the value defined
+> in Annex D and purgeable on revocation;
 > (d) Provide KMS access audit on request;
 > (e) Not use Controller KMS keys to decrypt data outside the
->     service boundary defined in Annex A ("Service Scope").
+> service boundary defined in Annex A ("Service Scope").
 >
 > For hosted model inference, Processor shall use providers that
 > support customer-managed keys for storage of any intermediate
