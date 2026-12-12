@@ -441,6 +441,11 @@ def blend(j: JudgeScore, i: ImplicitFeatures, e: dict) -> TrustRow:
     explicit_disagrees = bool(
         e.get("thumbs_down") or e.get("inline_correction") or e.get("report_wrong")
     )
+    # Thumbs alone is noisy (§2.6); an inline correction or a
+    # wrong-answer report is a *confirmed* user-authored failure.
+    confirmed_correction = bool(
+        e.get("inline_correction") or e.get("report_wrong")
+    )
 
     # Explicit disagreement overrides a judge pass.
     composite_pass = judge_pass and not explicit_disagrees
@@ -452,7 +457,7 @@ def blend(j: JudgeScore, i: ImplicitFeatures, e: dict) -> TrustRow:
     if not judge_pass and implicit_signal > 1:
         flags.append("judge_fail_but_user_satisfied")
 
-    if explicit_disagrees:
+    if confirmed_correction:
         # The user told us directly — a confirmed failure is a
         # *high-confidence* observation and must stay in the dashboard
         # numerator+denominator (and in the ex-05 exit window), even
