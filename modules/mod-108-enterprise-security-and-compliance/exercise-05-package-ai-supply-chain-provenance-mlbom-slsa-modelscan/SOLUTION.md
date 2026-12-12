@@ -36,12 +36,13 @@ Three principles separate a defensible package from a checkbox:
    when signatures do not verify.
 
 > This exercise builds the **supply-chain package** the evidence
-> packet (exercise-01) references under `06-ai-appendix/
-> supply-chain-package/`, the regime matrix (exercise-02) cites
-> for FedRAMP CM-8 / SI-7 / SA-11 and EU AI Act Title III
-> technical documentation, the threat model (exercise-03)
-> cites for L4 / A14, and the data contract (exercise-04) cites
-> for the "no unverified model artifact in production" clause.
+> packet (exercise-01) references under
+> `06-ai-appendix/supply-chain-package/`, the regime matrix
+> (exercise-02) cites for FedRAMP CM-8 / SI-7 / SA-11 and EU AI
+> Act Title III technical documentation, the threat model
+> (exercise-03) cites for L4 / A14, and the data contract
+> (exercise-04) cites for the "no unverified model artifact in
+> production" clause.
 
 Primary references:
 
@@ -670,8 +671,9 @@ Score 0–2 per dimension. 22/30 passes before customer release.
   of how a vendor publishes signed MLBOM, SLSA, and modelscan
   summaries alongside its trust-center artifacts):
   <https://veriswarm.ai/trust>.
-- Companion exercises: exercise-01 (`06-ai-appendix/supply-chain-
-  package/` points here), exercise-02 (FedRAMP SA-11 / SI-7 /
+- Companion exercises: exercise-01
+  (`06-ai-appendix/supply-chain-package/` points here),
+  exercise-02 (FedRAMP SA-11 / SI-7 /
   CM-8, EU AI Act Title III technical documentation),
   exercise-03 (L4 Supply chain and A-adjacent rows), exercise-04
   (data contract — "no unverified model in production" clause
