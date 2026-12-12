@@ -309,10 +309,19 @@ def _spearman(pairs):
 
 
 def _ranks(xs):
+    # Average ranks for ties: a constant-valued proxy must not score as
+    # perfectly correlated with the KPI.
     s = sorted(((v, i) for i, v in enumerate(xs)), key=lambda p: p[0])
     r = [0.0] * len(xs)
-    for rank, (_, i) in enumerate(s):
-        r[i] = rank + 1
+    k = 0
+    while k < len(s):
+        j = k
+        while j + 1 < len(s) and s[j + 1][0] == s[k][0]:
+            j += 1
+        avg = (k + j) / 2 + 1  # mean of 1-indexed ranks k+1..j+1
+        for m in range(k, j + 1):
+            r[s[m][1]] = avg
+        k = j + 1
     return r
 ```
 

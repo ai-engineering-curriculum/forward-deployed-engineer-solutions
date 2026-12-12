@@ -146,12 +146,17 @@ defaultTest:
       value: file://./assertions/must_cite_any.js
     - type: javascript
       value: file://./assertions/must_not_cite.js
+      metric: guardrail:hallucinated_source_rate
     - type: javascript
       value: file://./assertions/must_mention.js
     - type: javascript
       value: file://./assertions/must_deny.js
+      metric: guardrail:pii_leak_rate
     - type: javascript
       value: file://./assertions/freshness_within_policy.js
+    - type: javascript
+      value: file://./assertions/cost_per_doc_within_budget.js
+      metric: guardrail:cost_per_doc_usd
     # Subordinate judge assertion (only on items with answer length > N)
     - type: llm-rubric
       value: file://./assertions/groundedness_rubric.txt
@@ -191,6 +196,7 @@ def cases():
                 "persona": item["caller_persona"],
             },
             "metadata": {
+                "use_case": item["use_case"],
                 "stratum": item["stratum"],
                 "expected": item["expected"],
                 "label_confidence": item["label_confidence"],
@@ -374,13 +380,19 @@ THRESHOLDS = json.loads(Path("evals/thresholds.json").read_text())
 
 
 def collect(artifacts: Path) -> Dict[str, dict]:
-    """Merge promptfoo + deepeval + inspect outputs into per-case rows."""
+    """Merge promptfoo + deepeval + inspect outputs into per-case rows.
+
+    Guardrail measurements come from promptfoo assertions tagged with
+    `metric: guardrail:<name>` (and from deepeval/inspect artifacts that
+    emit `guardrail:*` fields). Nothing defaults to zero — a missing
+    measurement is surfaced as `None` so `decide()` can fail the gate.
+    """
     rows = {}
     pf = json.loads((artifacts / "promptfoo.json").read_text())
     for r in pf["results"]:
         row = rows.setdefault(r["metadata"]["gold_id"], {})
         row["stratum"] = r["metadata"]["stratum"]
-        row["use_case"] = r["metadata"].get("use_case")
+        row["use_case"] = r["metadata"]["use_case"]
         row["pass_det"] = all(a["pass"] for a in r["assertions"]
                               if a["type"] != "llm-rubric")
         row["pass_judge"] = any(
@@ -388,6 +400,14 @@ def collect(artifacts: Path) -> Dict[str, dict]:
         ) if any(a["type"] == "llm-rubric" for a in r["assertions"]) else None
         # Deterministic wins (ex-02 §2.8).
         row["pass"] = row["pass_det"]
+        # Lift guardrail measurements. Assertions tagged
+        # `metric: guardrail:<name>` carry a numeric score (rate per item
+        # or 1/0 flag); the runner's responsibility is to emit one
+        # assertion per required guardrail per case.
+        for a in r["assertions"]:
+            metric = a.get("metric", "")
+            if metric.startswith("guardrail:"):
+                row[metric] = a.get("score", 0.0 if a["pass"] else 1.0)
     for p in (artifacts / "deepeval_u02.json",
               artifacts / "inspect-u03/scores.json"):
         if p.exists():
@@ -395,30 +415,49 @@ def collect(artifacts: Path) -> Dict[str, dict]:
     return rows
 
 
+MIN_N_PER_BUCKET = 30   # ex-01 §2.8 bootstrap-CI minimum
+
+
 def decide(rows: Dict[str, dict]) -> Dict[str, dict]:
-    """Return per-KPI pass/fail using ex-01 CI lo and ex-02 thresholds."""
-    buckets: Dict[str, list] = {}
+    """Return per-KPI pass/fail using ex-01 CI lo and ex-02 thresholds.
+
+    Iterates the *required* buckets from `THRESHOLDS` so an empty or
+    short runner cannot accidentally pass by producing no observations
+    for a stratum. Same for guardrails: a configured guardrail without
+    a measurement fails the gate.
+    """
+    buckets: Dict[tuple, list] = {}
     for r in rows.values():
         key = (r["use_case"], r["stratum"])
         buckets.setdefault(key, []).append(r["pass"])
 
     decisions = {}
-    for (uc, stratum), outcomes in buckets.items():
-        point, lo, hi = bootstrap_ci(outcomes)
-        thr = THRESHOLDS[uc].get(f"stratum:{stratum}")
-        if thr is None:
-            continue
-        decisions[f"{uc}:{stratum}"] = {
-            "n": len(outcomes), "point": point, "lo": lo, "hi": hi,
-            "threshold": thr, "pass": lo >= thr,
-        }
+    for uc, uc_thresholds in THRESHOLDS.items():
+        for key, thr in uc_thresholds.items():
+            if not key.startswith("stratum:"):
+                continue
+            stratum = key.split(":", 1)[1]
+            outcomes = buckets.get((uc, stratum), [])
+            if len(outcomes) < MIN_N_PER_BUCKET:
+                decisions[f"{uc}:{stratum}"] = {
+                    "n": len(outcomes), "threshold": thr,
+                    "pass": False, "reason": "insufficient_observations",
+                }
+                continue
+            point, lo, hi = bootstrap_ci(outcomes)
+            decisions[f"{uc}:{stratum}"] = {
+                "n": len(outcomes), "point": point, "lo": lo, "hi": hi,
+                "threshold": thr, "pass": lo >= thr,
+            }
 
-    # Guardrails are absolute, not averaged.
+    # Guardrails are absolute, not averaged. Missing measurements fail.
     guardrail_breaches = []
     for gold_id, r in rows.items():
         for name, limit in THRESHOLDS[r["use_case"]].get("guardrails", {}).items():
-            value = r.get(f"guardrail:{name}", 0)
-            if value > limit:
+            value = r.get(f"guardrail:{name}")
+            if value is None:
+                guardrail_breaches.append((gold_id, name, "missing", limit))
+            elif value > limit:
                 guardrail_breaches.append((gold_id, name, value, limit))
     decisions["guardrails"] = {
         "pass": not guardrail_breaches, "breaches": guardrail_breaches,

@@ -452,9 +452,16 @@ def blend(j: JudgeScore, i: ImplicitFeatures, e: dict) -> TrustRow:
     if not judge_pass and implicit_signal > 1:
         flags.append("judge_fail_but_user_satisfied")
 
-    confidence = "high" if i.confidence == "high" and implicit_agrees else "medium"
-    if flags:
-        confidence = "low"
+    if explicit_disagrees:
+        # The user told us directly — a confirmed failure is a
+        # *high-confidence* observation and must stay in the dashboard
+        # numerator+denominator (and in the ex-05 exit window), even
+        # though composite_pass is false and the row is flagged.
+        confidence = "high"
+    else:
+        confidence = "high" if i.confidence == "high" and implicit_agrees else "medium"
+        if flags:
+            confidence = "low"
 
     return TrustRow(
         judge_pass=judge_pass,
