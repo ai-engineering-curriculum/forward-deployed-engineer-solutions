@@ -116,13 +116,19 @@ ZDR / residency / BYOK clauses.
 
 #### 2.3.1 Clause
 
-> **"Zero Data Retention."** Processor shall not retain, log, store,
-> cache, train upon, fine-tune upon, embed into any persistent
-> representation, or otherwise persist (a) Prompts, (b) Completions,
-> (c) Retrieval Content returned to the model, (d) Tool-Call
-> Payloads, or (e) System Messages that contain Controller-Submitted
-> Content, beyond the shortest technical period necessary to return
-> the Processor's response to Controller ("Transient Processing").
+> **"Zero Data Retention."** Except as expressly permitted by
+> subsections (i) and (ii) below (the Controller-Indexed Retrieval
+> Store and Audit Records carve-outs), Processor shall not retain,
+> log, store, cache, train upon, fine-tune upon, embed into any
+> persistent representation, or otherwise persist (a) Prompts,
+> (b) Completions, (c) Retrieval Content returned to the model,
+> (d) Tool-Call Payloads, or (e) System Messages that contain
+> Controller-Submitted Content, beyond the shortest technical period
+> necessary to return the Processor's response to Controller
+> ("Transient Processing"). For the avoidance of doubt, the
+> Controller-Indexed Retrieval Store defined in §2.2 and the
+> persistent embeddings and retrieval indices governed by §2.4
+> are permitted under, and bounded by, subsection (i).
 > Transient Processing shall not exceed [N] days and shall be
 > capped at [M] hours for abuse-detection buffers where the
 > Processor demonstrates that such buffering is both minimized and
