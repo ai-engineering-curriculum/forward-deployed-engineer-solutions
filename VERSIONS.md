@@ -1,5 +1,12 @@
 # Versions
 
+## 2026-12
+
+| Date | Work ID | Scope | Title |
+|---|---|---|---|
+| 2026-12-11 | `fill-mod-107-eval-eng-on-customer-data-solutions` | `mod-107-eval-eng-on-customer-data` | Fill mod-107-eval-eng-on-customer-data module exercise solutions |
+
+
 ## 2026-11
 
 | Date | Work ID | Scope | Title |
