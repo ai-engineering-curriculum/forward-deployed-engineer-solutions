@@ -43,7 +43,9 @@ from a generic "AI admin console":
 > observability and *write* approvals and feedback back into
 > mod-111 field-to-product loops.
 
-<!-- needs-research: confirm exact EU AI Act article number governing "human oversight" for high-risk AI systems (commonly cited as Article 14) and its consolidated-text location before customer delivery. -->
+Human oversight obligations for high-risk AI systems are set out
+in Regulation (EU) 2024/1689, Article 14. Reference:
+<https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng>.
 
 ## 2. Worked answer and implementation
 
@@ -213,7 +215,8 @@ Actions available:
 Approvals are the primary audit artifact for "meaningful human
 oversight." They are exported on the compliance surface as a
 signed bundle. See EU AI Act human-oversight obligations
-<!-- needs-research: confirm Article 14 text and consolidated-text URL before customer delivery -->.
+(Regulation (EU) 2024/1689, Article 14 —
+<https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng>).
 
 ### 2.5 SME training curriculum (onboarding → in-flight → steady-state)
 
@@ -353,8 +356,8 @@ was meaningful: the SME had the information (eval delta, risk
 note, red-team summary), the authority (approve / request changes
 / reject), and the record (signed, retained, exportable). This
 maps directly to EU AI Act human-oversight obligations for
-high-risk AI systems
-<!-- needs-research: confirm Article 14 article number and consolidated-text URL at pilot signoff -->
+high-risk AI systems (Regulation (EU) 2024/1689, Article 14 —
+<https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng>)
 and to NIST AI RMF **Govern** and **Manage** functions
 (<https://www.nist.gov/itl/ai-risk-management-framework>). For
 GenAI-specific risks that must surface on the release-approval
@@ -543,9 +546,10 @@ Score 0–2 per dimension. 13/18 passes before pilot rollout.
 - **OpenTelemetry documentation.** Semantic conventions for the
   telemetry pipeline feeding the dashboards (§2.3).
   <https://opentelemetry.io/docs/>
-- **EU AI Act — human oversight obligations.** The audit-defensible
-  basis for the approval-queue record format.
-  <!-- needs-research: confirm Article 14 article number and the current consolidated-text URL at pilot signoff. -->
+- **EU AI Act — human oversight obligations** (Regulation (EU)
+  2024/1689, Article 14). The audit-defensible basis for the
+  approval-queue record format.
+  <https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng>
 - **VeriSwarm admin-surface patterns** (practitioner implementation
   example only; not a source of facts):
   <https://veriswarm.ai>.

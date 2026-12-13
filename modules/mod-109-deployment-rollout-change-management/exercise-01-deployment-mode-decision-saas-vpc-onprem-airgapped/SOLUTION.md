@@ -319,8 +319,11 @@ deliver.
 - **SBOM + MLBOM delivery.** Every bundle carries an SBOM for
   software dependencies and an MLBOM/AIBOM for model weights,
   training data references, eval sets, and prompts. See mod-108
-  exercise-05.
-  <!-- needs-research: AIBOM naming is still evolving; CycloneDX ML-BOM and OWASP AIBOM both exist and the exact label at signoff should be confirmed. -->
+  exercise-05. The label at signoff depends on the format in
+  use: CycloneDX calls it "ML-BOM" (introduced in v1.5 — see
+  <https://cyclonedx.org/capabilities/mlbom/>), while the OWASP
+  AIBOM Project uses "AIBOM" and emits CycloneDX-compatible
+  documents (<https://owasp.org/www-project-ai-bill-of-materials/>).
 - **Offline evals.** The vendor's eval suite (mod-107) must run
   with no outbound network. Any eval that depends on an LLM-as-judge
   hosted API fails in air-gapped by definition. Ship a local judge
@@ -406,8 +409,11 @@ federal / defense) so the module hangs together.
   FedRAMP High / DoD IL5+. Classified-adjacent data; CUI at
   minimum. No outbound network from the deployment enclave.
   Update windows measured in months; eval reruns required per
-  model version.
-  <!-- needs-research: specific DoD Impact Level language and current FedRAMP High controls catalog version at pilot signoff. -->
+  model version. FedRAMP baselines are maintained by the FedRAMP
+  PMO (<https://www.fedramp.gov/>); DoD Impact Levels (IL2/IL4/
+  IL5/IL6) are defined by the DoD Cloud Computing SRG
+  (<https://public.cyber.mil/dccs/>); confirm the controls-catalog
+  revision and SRG version in effect at pilot signoff.
 - **Decisive matrix rows.** "Network reachability: fully air-gapped"
   (*) → only air-gapped is Y. "Regulatory regime: FedRAMP High /
   IL5+" → N for SaaS; only on-prem / air-gapped remain. "Model-

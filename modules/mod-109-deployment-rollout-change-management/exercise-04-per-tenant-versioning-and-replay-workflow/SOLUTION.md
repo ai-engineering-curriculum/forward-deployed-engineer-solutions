@@ -42,11 +42,10 @@ log the model name":
 > how to go back to one.
 
 The record-keeping obligations under the EU AI Act for high-risk
-systems (automatic logging of events over the system's lifetime)
-make this workflow a compliance artifact as well as an engineering
-one. <!-- needs-research: confirm the exact EU AI Act article
-number for automatic event logging / record-keeping requirements
-for high-risk AI systems -->
+systems (automatic logging of events over the system's lifetime,
+Regulation (EU) 2024/1689, Article 12) make this workflow a
+compliance artifact as well as an engineering one. Reference:
+<https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng>.
 
 ## 2. Worked answer and implementation
 
@@ -380,10 +379,9 @@ data contract):
   no external calls.
 
 For regulated pilots, the EU AI Act's record-keeping requirement
-for high-risk systems applies and sets a floor on trace
-retention. <!-- needs-research: confirm the exact EU AI Act
-article for automatic logging of events / record-keeping
-obligations for high-risk AI systems -->
+for high-risk systems (Regulation (EU) 2024/1689, Article 12)
+applies and sets a floor on trace retention. Reference:
+<https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng>.
 
 ### 2.7 Worked example — U-02 regression replay
 
@@ -477,11 +475,10 @@ SME can see the full chain.
   release; block promotion if the judge regresses beyond the
   release's tolerated delta.
 - **Auditability for regulated pilots** — EU AI Act high-risk
-  record-keeping; auditors ask "show me the exact system that
-  produced record X on date Y, and replay it." The harness is
-  the demonstration.
-  <!-- needs-research: confirm the exact EU AI Act article for
-  record-keeping / event logging for high-risk AI systems -->
+  record-keeping (Regulation (EU) 2024/1689, Article 12);
+  auditors ask "show me the exact system that produced record X
+  on date Y, and replay it." The harness is the demonstration.
+  Reference: <https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng>.
 - **Eval-gated CI** — mod-107 gates on the `eval_pin` bundle;
   replays run in CI against a corpus of frozen traces to detect
   regressions before a release is cut.
@@ -675,11 +672,10 @@ Score 0–2 per dimension. 12/16 passes before customer delivery.
   after the fact.
   <https://atlas.mitre.org/>
 - **EU AI Act — record-keeping / automatic event logging for
-  high-risk AI systems.** Sets the floor for trace retention and
-  the auditability requirement replay satisfies.
-  <!-- needs-research: confirm the exact EU AI Act article
-  number for automatic logging of events over the lifetime of a
-  high-risk AI system -->
+  high-risk AI systems** (Regulation (EU) 2024/1689, Article 12).
+  Sets the floor for trace retention and the auditability
+  requirement replay satisfies.
+  <https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng>
 - Companion exercises in mod-109: exercise-01 (deployment-mode
   decision — SaaS / VPC / on-prem / air-gapped, which bounds the
   replay harness's deployment footprint), exercise-02 (feature

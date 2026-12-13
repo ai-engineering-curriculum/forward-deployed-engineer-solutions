@@ -64,8 +64,11 @@ LLM-specific notes:
   progression is **gated on a quality proxy**, not elapsed time.
   "24 hours at 5%" with no quality signal is a timer, not a gate.
 - **Shadow is expensive.** Double inference doubles cost per
-  shadowed call. Shadow at a **sampled** rate (e.g., 5–20% of
-  traffic; <!-- needs-research: cite a public source before quoting a canonical rate -->) and sample with a stable hash so the same session shadows consistently.
+  shadowed call. Shadow at a **sampled** rate — typical
+  practitioner ranges are a single-digit to low-double-digit
+  percent of traffic, tuned against cost ceiling and signal
+  needs — and sample with a stable hash so the same session
+  shadows consistently.
 - **A/B on generative output is high-variance.** A deterministic
   classifier's A/B might converge in hundreds of events. A
   generative output comparison's variance per sample is much
@@ -171,8 +174,13 @@ error budget for the rollout window is the allowed degradation vs.
 prior-version baseline. Concretely:
 
 - **Budget**: for each gated metric, the maximum allowed negative
-  delta over the soak window. Example: thumbs-down rate rises by
-  no more than its 7-day rolling 2σ band. <!-- needs-research: pick a defensible threshold expression (2σ, EWMA, SPRT) and cite its source rather than asserting one here. -->
+  delta over the soak window. The specific threshold expression
+  (fixed delta, rolling σ band, EWMA, burn-rate over multiple
+  windows, SPRT) is pilot-chosen; a defensible starting point
+  for latency/error SLOs is multi-window multi-burn-rate
+  alerting as described in the Google SRE Workbook
+  (<https://sre.google/workbook/alerting-on-slos/>), adapted to
+  the gated quality/safety metric.
 - **Burn rate**: if the rolling delta exceeds the budget faster
   than linear (e.g., 25% of the budget consumed in the first 10%
   of the window), trip early.
@@ -232,7 +240,10 @@ Design:
   traffic doubles inference cost and risks doubling tool-use
   side effects even with stubs. Typical practitioner patterns
   sample shadow by stable hash; the specific rate is pilot-tuned
-  against cost ceiling and signal needs. <!-- needs-research: cite a public reference before committing to a canonical shadow rate; most published practitioner numbers are anecdotal. -->
+  against cost ceiling and signal needs. Published practitioner
+  numbers vary and are mostly anecdotal — choose a rate from an
+  explicit cost/signal trade and record it in the change ticket
+  (§2.8) rather than quoting a canonical figure.
 - **Eval-as-judge rubric for diff**: the sampled subset is scored
   by an LLM-as-judge against a pre-registered rubric (correctness,
   groundedness, safety). The judge model is pinned and its drift
@@ -251,8 +262,11 @@ revenue outcome. Design implications:
 - **Pre-register the plan**. Metrics, direction of effect,
   stopping rule, and minimum detectable effect **before** traffic
   starts. Post-hoc metric fishing on generative output is noise.
-  The specific significance threshold, power, and MDE are
-  domain-dependent and pilot-dependent. <!-- needs-research: cite a published reference (e.g., a specific chapter in Kohavi et al. "Trustworthy Online Controlled Experiments") before stating a canonical α, power, or MDE. -->
+  Kohavi, Tang & Xu, *Trustworthy Online Controlled Experiments*
+  (Cambridge, 2020), treats α = 0.05 and power = 0.80 as
+  industry-standard starting points; the MDE is always
+  domain- and pilot-dependent and must be set from a practical-
+  significance argument, not copied.
 - **Stratified sampling**. Variance is not homogeneous across
   task types. Stratify by task type (contract-intake, triage,
   escalation), tenant tier, and locale. Report per-stratum
