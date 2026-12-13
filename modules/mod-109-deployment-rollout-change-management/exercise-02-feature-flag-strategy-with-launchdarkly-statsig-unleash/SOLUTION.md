@@ -56,10 +56,10 @@ Ordinary web apps use flags to ring out code changes. LLM apps
 have four additional surfaces that change independently of code
 and therefore need their own flag lineage:
 
-1. **Model version.** The served foundation model (name + version
-   + provider region) changes on vendor roadmaps, failover, and
-   per-tenant contracts. A model swap is a behavior change even
-   when the code is byte-identical.
+1. **Model version.** The served foundation model
+   (name + version + provider region) changes on vendor
+   roadmaps, failover, and per-tenant contracts. A model swap
+   is a behavior change even when the code is byte-identical.
 2. **System prompt / prompt template version.** Prompt edits ship
    between code releases and are the most common cause of
    behavior drift. They must be version-pinned per tenant and per
