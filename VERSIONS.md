@@ -1,5 +1,12 @@
 # Versions
 
+## 2026-12
+
+| Date | Work ID | Scope | Title |
+|---|---|---|---|
+| 2026-12-13 | `fill-mod-110-observability-and-oncall-solutions` | `mod-110-observability-and-oncall` | Fill mod-110-observability-and-oncall module exercise solutions |
+
+
 ## 2026-11
 
 | Date | Work ID | Scope | Title |
