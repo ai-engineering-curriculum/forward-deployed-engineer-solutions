@@ -2,29 +2,29 @@
 
 AI Engineering Curriculum · Level 35 · [learning](https://github.com/ai-engineering-curriculum/forward-deployed-engineer-learning) · [solutions](https://github.com/ai-engineering-curriculum/forward-deployed-engineer-solutions)
 
-_Generated 2026-11-29 by `aicg org completeness`._
+_Generated 2026-12-13 by `aicg org completeness`._
 
-**Overall: 71%**
+**Overall: 87%**
 
 | | Progress | Count |
 |---|---|---|
 | Learning | `██████████` 100% | 12/12 modules complete |
-| Solutions | `████░░░░░░` 43% | 27/63 exercises solved |
+| Solutions | `███████░░░` 75% | 47/63 exercises solved |
 
 ## Modules
 
 | Module | Status | Words | Chapters | Exercises | Quiz | Solutions |
 |---|---|---|---|---|---|---|
-| `mod-101-fde-discipline-and-position` | ✅ Complete | 18,551 | 6 | 5 | — | 0/5 |
+| `mod-101-fde-discipline-and-position` | ✅ Complete | 18,551 | 6 | 5 | — | 5/5 |
 | `mod-102-customer-discovery-and-pilot-scoping` | ✅ Complete | 15,541 | 5 | 5 | — | 5/5 |
 | `mod-103-enterprise-integration` | ✅ Complete | 26,361 | 9 | 7 | — | 7/7 |
 | `mod-104-llm-app-in-customer-envs` | ✅ Complete | 14,866 | 5 | 5 | — | 5/5 |
 | `mod-105-grounding-on-customer-data` | ✅ Complete | 22,861 | 7 | 5 | — | 5/5 |
 | `mod-106-agentic-workflows-on-enterprise` | ✅ Complete | 27,317 | 7 | 5 | — | 5/5 |
-| `mod-107-eval-eng-on-customer-data` | ✅ Complete | 25,588 | 7 | 5 | — | 0/5 |
-| `mod-108-enterprise-security-and-compliance` | ✅ Complete | 25,975 | 7 | 5 | — | 0/5 |
+| `mod-107-eval-eng-on-customer-data` | ✅ Complete | 25,712 | 7 | 5 | — | 5/5 |
+| `mod-108-enterprise-security-and-compliance` | ✅ Complete | 25,975 | 7 | 5 | — | 5/5 |
 | `mod-109-deployment-rollout-change-management` | ✅ Complete | 22,737 | 6 | 5 | — | 0/5 |
-| `mod-110-observability-and-oncall` | ✅ Complete | 24,802 | 6 | 5 | — | 0/5 |
+| `mod-110-observability-and-oncall` | ✅ Complete | 24,802 | 6 | 5 | — | 5/5 |
 | `mod-111-field-to-product-loop` | ✅ Complete | 26,576 | 6 | 5 | — | 0/5 |
 | `mod-112-consulting-craft-and-communication` | ✅ Complete | 47,115 | 8 | 6 | — | 0/6 |
 
