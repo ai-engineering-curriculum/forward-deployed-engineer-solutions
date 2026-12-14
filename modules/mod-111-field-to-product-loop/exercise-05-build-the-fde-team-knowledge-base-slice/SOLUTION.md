@@ -392,8 +392,8 @@ acted on.
   by tag, owner, status, and age.
 - **Saved queries** — "all overdue patterns," "all
   F-02 entries," "all accepted PRs in the last year."
-- **Onboarding read-list** — a curated subset (playbooks
-  + top-5 patterns + top-3 how-we-handled) marked
+- **Onboarding read-list** — a curated subset (playbooks,
+  top-5 patterns, and top-3 how-we-handled) marked
   `onboarding: true` in frontmatter. A new FDE reads
   this on day one.
 - **Cross-reference check** — a small CI step validates
