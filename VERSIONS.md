@@ -6,6 +6,7 @@
 |---|---|---|---|
 | 2026-12-13 | `fill-mod-110-observability-and-oncall-solutions` | `mod-110-observability-and-oncall` | Fill mod-110-observability-and-oncall module exercise solutions |
 | 2026-12-11 | `fill-mod-107-eval-eng-on-customer-data-solutions` | `mod-107-eval-eng-on-customer-data` | Fill mod-107-eval-eng-on-customer-data module exercise solutions |
+| 2026-12-14 | `fill-mod-111-field-to-product-loop-solutions` | `mod-111-field-to-product-loop` | Fill mod-111-field-to-product-loop module exercise solutions |
 
 
 ## 2026-11
