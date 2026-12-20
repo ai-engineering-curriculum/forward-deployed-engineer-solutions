@@ -2,14 +2,14 @@
 
 AI Engineering Curriculum · Level 35 · [learning](https://github.com/ai-engineering-curriculum/forward-deployed-engineer-learning) · [solutions](https://github.com/ai-engineering-curriculum/forward-deployed-engineer-solutions)
 
-_Generated 2026-12-13 by `aicg org completeness`._
+_Generated 2026-12-20 by `aicg org completeness`._
 
-**Overall: 87%**
+**Overall: 100%**
 
 | | Progress | Count |
 |---|---|---|
 | Learning | `██████████` 100% | 12/12 modules complete |
-| Solutions | `███████░░░` 75% | 47/63 exercises solved |
+| Solutions | `██████████` 100% | 63/63 exercises solved |
 
 ## Modules
 
@@ -22,11 +22,11 @@ _Generated 2026-12-13 by `aicg org completeness`._
 | `mod-105-grounding-on-customer-data` | ✅ Complete | 22,861 | 7 | 5 | — | 5/5 |
 | `mod-106-agentic-workflows-on-enterprise` | ✅ Complete | 27,317 | 7 | 5 | — | 5/5 |
 | `mod-107-eval-eng-on-customer-data` | ✅ Complete | 25,712 | 7 | 5 | — | 5/5 |
-| `mod-108-enterprise-security-and-compliance` | ✅ Complete | 25,975 | 7 | 5 | — | 5/5 |
-| `mod-109-deployment-rollout-change-management` | ✅ Complete | 22,737 | 6 | 5 | — | 0/5 |
+| `mod-108-enterprise-security-and-compliance` | ✅ Complete | 26,266 | 7 | 5 | — | 5/5 |
+| `mod-109-deployment-rollout-change-management` | ✅ Complete | 22,737 | 6 | 5 | — | 5/5 |
 | `mod-110-observability-and-oncall` | ✅ Complete | 24,802 | 6 | 5 | — | 5/5 |
-| `mod-111-field-to-product-loop` | ✅ Complete | 26,576 | 6 | 5 | — | 0/5 |
-| `mod-112-consulting-craft-and-communication` | ✅ Complete | 47,115 | 8 | 6 | — | 0/6 |
+| `mod-111-field-to-product-loop` | ✅ Complete | 26,576 | 6 | 5 | — | 5/5 |
+| `mod-112-consulting-craft-and-communication` | ✅ Complete | 47,115 | 8 | 6 | — | 6/6 |
 
 ## How this is calculated
 
