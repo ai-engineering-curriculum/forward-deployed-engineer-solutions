@@ -388,7 +388,7 @@ Score 0–2 per row. 14/22 passes.
   <https://www.rfc-editor.org/rfc/rfc9580>
 - **RFC 8446** — TLS 1.3. <https://www.rfc-editor.org/rfc/rfc8446>
 - **IBM z/OS Connect** documentation — REST façade for CICS/IMS.
-  <https://www.ibm.com/docs/en/zosconnect>
+  <https://www.ibm.com/docs/en/zos-connect/3.0.0>
 - **IBM CICS Transaction Server** documentation.
   <https://www.ibm.com/docs/en/cics-ts>
 - **IBM MQ** documentation — message-queued integration with mainframe.
