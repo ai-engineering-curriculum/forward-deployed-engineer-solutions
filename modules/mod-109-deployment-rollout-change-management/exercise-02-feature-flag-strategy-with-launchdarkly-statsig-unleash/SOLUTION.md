@@ -301,7 +301,7 @@ vendor's current docs at pilot signoff.
 
 | Dimension | LaunchDarkly | Statsig | Unleash |
 |---|---|---|---|
-| Hosting model | SaaS; Relay Proxy / Private Cloud options <https://docs.launchdarkly.com/home/relay-proxy> | SaaS; on-prem option documented <https://docs.statsig.com/> | Open source (Apache-2.0) + SaaS; self-host supported <https://docs.getunleash.io/understanding-unleash/hosting-options> |
+| Hosting model | SaaS; Relay Proxy / Private Cloud options <https://docs.launchdarkly.com/home/relay-proxy> | SaaS; on-prem option documented <https://docs.statsig.com/> | Open source (Apache-2.0) + SaaS; self-host supported <http://web.archive.org/web/20251128152431/https://docs.getunleash.io/understanding-unleash/hosting-options> |
 | Server + client SDKs | Broad language coverage <https://docs.launchdarkly.com/sdk> | Broad language coverage <https://docs.statsig.com/sdk-overview> | Broad language coverage <https://docs.getunleash.io/reference/sdks> |
 | Server-side evaluation | Supported <https://docs.launchdarkly.com/sdk/concepts/client-side-server-side> | Supported <https://docs.statsig.com/server/introduction> | Supported <https://docs.getunleash.io/reference/sdks#server-side-sdks> |
 | Client-side evaluation with bootstrap | Supported <https://docs.launchdarkly.com/sdk/concepts/client-side-server-side> | Supported <https://docs.statsig.com/client/introduction> | Frontend SDK + Edge/Proxy <https://docs.getunleash.io/reference/front-end-api> |
